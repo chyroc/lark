@@ -29,6 +29,10 @@ func (r *AuthService) GetTenantAccessToken(ctx context.Context) (*TokenExpire, *
 		r.cli.Log(ctx, LogLevelTrace, "[lark] Auth#GetTenantAccessToken mock enable")
 		return r.cli.mock.mockGetTenantAccessToken(ctx)
 	}
+	if r.cli.clientAssertionAuth != nil {
+		token, err := r.cli.getClientAssertionTenantAccessToken(ctx)
+		return token, &Response{}, err
+	}
 
 	val, ttl, err := r.cli.store.Get(ctx, genTenantTokenKey(r.cli.isISV, r.cli.appID, r.cli.tenantKey))
 	if err != nil && err != ErrStoreNotFound {
