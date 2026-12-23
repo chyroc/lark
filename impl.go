@@ -42,14 +42,15 @@ type Lark struct {
 	noBlocking          bool
 	apiMiddlewares      []ApiMiddleware
 
-	httpClient       HttpClient
-	logger           Logger
-	logLevel         LogLevel
-	store            Store
-	mock             *Mock
-	eventHandler     *eventHandler
-	getAppTicketFunc func(ctx context.Context, larkClient *Lark, appID string) (string, error)
-	wrapDoRequest    ApiEndpoint
+	httpClient          HttpClient
+	logger              Logger
+	logLevel            LogLevel
+	store               Store
+	mock                *Mock
+	eventHandler        *eventHandler
+	getAppTicketFunc    func(ctx context.Context, larkClient *Lark, appID string) (string, error)
+	wrapDoRequest       ApiEndpoint
+	clientAssertionAuth *clientAssertionAuth
 
 	// service
 	ACS                   *ACSService
@@ -201,6 +202,7 @@ func (r *Lark) clone(tenantKey string) *Lark {
 		getAppTicketFunc:    r.getAppTicketFunc,
 		apiMiddlewares:      r.apiMiddlewares,
 		wrapDoRequest:       r.wrapDoRequest,
+		clientAssertionAuth: r.clientAssertionAuth,
 	}
 	r2.init()
 	return r2
